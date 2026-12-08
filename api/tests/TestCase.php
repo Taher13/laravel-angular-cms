@@ -55,6 +55,16 @@ class TestCase extends Illuminate\Foundation\Testing\TestCase
             DB::reconnect('sqlite');
             Artisan::call('migrate');
         } else {
+            $testDatabase = env('TEST_DB_DATABASE');
+            if ($testDatabase) {
+                Config::set("database.connections.{$connection}.database", $testDatabase);
+            }
+            $databaseName = (string) Config::get("database.connections.{$connection}.database", '');
+            if (stripos($databaseName, 'test') === false && !env('ALLOW_DESTRUCTIVE_TEST_DB', false)) {
+                throw new \RuntimeException(
+                    "Refusing to wipe non-test database '{$databaseName}'. Set TEST_DB_DATABASE to a dedicated *_test database (or DB_CONNECTION=sqlite)."
+                );
+            }
             DB::purge($connection);
             DB::reconnect($connection);
             DB::statement('SET FOREIGN_KEY_CHECKS=0');
