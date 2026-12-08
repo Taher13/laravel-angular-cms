@@ -1,0 +1,10 @@
+{
+    "status_code": 401,
+    "body": {
+        "result": {
+            "status": false,
+            "code": 401,
+            "message": "You do not have permission to access."
+        }
+    }
+}

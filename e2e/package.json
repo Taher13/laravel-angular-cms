@@ -1,0 +1,16 @@
+{
+  "name": "laravel-angular-cms-e2e",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Playwright end-to-end regression suite for the Laravel Angular CMS admin panel",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:ui": "playwright test --ui",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.50.0",
+    "typescript": "^5.7.0"
+  }
+}

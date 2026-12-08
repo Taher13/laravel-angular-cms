@@ -1,0 +1,9 @@
+{
+    "status_code": 200,
+    "body": {
+        "result": {
+            "status": true,
+            "token": "<JWT_TOKEN>"
+        }
+    }
+}
