@@ -11,4 +11,4 @@ npm start        # http://localhost:4200
 npm run build    # dist/admin
 ```
 
-E2E tests live in `../e2e/` (`cd ../e2e && npm ci && npx playwright install chromium && npm test`).
+E2E tests live in `../e2e/` (`cd ../e2e && npm ci && npx playwright install chromium && npm run test:admin`).

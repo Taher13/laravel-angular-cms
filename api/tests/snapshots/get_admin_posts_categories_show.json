@@ -1,0 +1,19 @@
+{
+    "status_code": 200,
+    "body": {
+        "status": true,
+        "result": {
+            "id": 2,
+            "parent_id": 1,
+            "depth": 1,
+            "lft": 2,
+            "rgt": 3,
+            "active": true,
+            "slug": "news",
+            "name": "News",
+            "description": "News description",
+            "meta_title": "News meta title",
+            "meta_description": "News meta description"
+        }
+    }
+}
