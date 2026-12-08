@@ -25,7 +25,10 @@ test.describe('Media Library & Media Categories CRUD', () => {
     const filterSelect = page.locator('select[ng-model="listCtrl.filter.category_ids[0]"]');
     await expect(filterSelect.locator('option', { hasText: categoryName })).toHaveCount(1);
 
-    // 2. Upload image via ngFileUpload drop/select box
+    // 2. Upload image via ngFileUpload drop/select box and capture the created media record
+    const uploadResponsePromise = page.waitForResponse(
+      (resp) => resp.url().includes('/api/admin/media') && resp.request().method() === 'POST'
+    );
     const [fileChooser] = await Promise.all([
       page.waitForEvent('filechooser'),
       page.locator('.ng-file-upload-drop-box').click(),
@@ -36,32 +39,36 @@ test.describe('Media Library & Media Categories CRUD', () => {
       buffer: ONE_PX_PNG,
     });
 
-    // Wait for upload success toast and uploaded row to appear
+    const uploadResponse = await uploadResponsePromise;
+    expect(uploadResponse.status()).toBe(200);
+    const uploadJson = await uploadResponse.json();
+    const uploadedUrl: string = uploadJson?.result?.url;
+    expect(uploadedUrl).toBeTruthy();
+
+    // Wait for upload success toast and target the exact newly uploaded row (never an existing image)
     await expect(page.locator('#toast-container')).toBeVisible({ timeout: 15_000 });
-    const mediaRows = page.locator('tbody tr');
-    await expect(mediaRows.first()).toBeVisible();
+    const uploadedRow = page.locator('tbody tr', {
+      has: page.locator(`a[href="${uploadedUrl}"]`),
+    });
+    await expect(uploadedRow).toBeVisible();
 
     // Verify public media URL is reachable and returns image/png
-    const previewHref = await mediaRows
-      .first()
-      .locator('a[target="_blank"]')
-      .getAttribute('href');
-    expect(previewHref).toBeTruthy();
-    const publicUrl = previewHref!.replace('http://cms.dev', BASE_URL);
+    const publicUrl = uploadedUrl.replace('http://cms.dev', BASE_URL);
     const imgResp = await page.request.get(publicUrl);
     expect(imgResp.status()).toBe(200);
     expect(imgResp.headers()['content-type']).toContain('image');
 
-    // 3. Bulk move selected media item into the newly created category
-    await mediaRows.first().locator('input[type="checkbox"]').check();
+    // 3. Bulk move the uploaded media item into the newly created category
+    await uploadedRow.locator('input[type="checkbox"]').check();
     const moveSelect = page.locator('select[ng-model="listCtrl.moveSelectedCategory"]');
     await moveSelect.selectOption({ label: categoryName });
     await page.locator('button[ng-click="listCtrl.bulkMove()"]').click();
     await expect(page.locator('.toast-success')).toBeVisible();
 
-    // 4. Delete the uploaded media item via row dropdown
-    await mediaRows.first().locator('button.dropdown-toggle').click();
-    await mediaRows.first().locator('a[ng-click="listCtrl.remove(row)"]').click();
+    // 4. Delete the uploaded media item via its row dropdown
+    await uploadedRow.locator('button.dropdown-toggle').click();
+    await uploadedRow.locator('a[ng-click="listCtrl.remove(row)"]').click();
+    await expect(uploadedRow).toHaveCount(0);
 
     // 5. Delete the created media category (confirm Bootstrap modal via ng-really-click)
     await filterSelect.selectOption({ label: categoryName });
