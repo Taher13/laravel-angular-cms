@@ -1,0 +1,19 @@
+<div class="login-box">
+  <div class="login-logo"><a href="/"><b>EMCOO</b>CMS</a></div>
+  <div class="login-box-body">
+    <p class="login-box-msg">Sign in to start your session</p>
+    <form #loginForm="ngForm" (ngSubmit)="login()">
+      <input type="email" name="email" [(ngModel)]="form.email" required placeholder="Email" />
+      <input type="password" name="password" [(ngModel)]="form.password" required placeholder="Password" />
+      <div class="row">
+        <label><input type="checkbox" name="remember" [(ngModel)]="form.remember" /> Remember Me</label>
+        <button type="submit" [disabled]="loading || loginForm.invalid">
+          {{ loading ? 'Signing in…' : 'Login' }}
+        </button>
+      </div>
+      @if (error) {
+        <p class="error" role="alert">{{ error }}</p>
+      }
+    </form>
+  </div>
+</div>

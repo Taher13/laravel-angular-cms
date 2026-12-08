@@ -1,0 +1,11 @@
+.wrapper { min-height: 100vh; display: grid; grid-template: 'header header' 50px 'sidebar content' 1fr 'sidebar footer' auto / 230px 1fr; }
+.main-header { grid-area: header; display: flex; background: #3c8dbc; color: #fff; }
+.logo { width: 230px; line-height: 50px; text-align: center; font-size: 20px; color: #fff; text-decoration: none; background: #367fa9; }
+.navbar { flex: 1; display: flex; justify-content: flex-end; align-items: center; gap: 15px; padding: 0 15px; }
+.logout { background: transparent; color: #fff; border: 1px solid #fff; padding: 4px 10px; cursor: pointer; }
+.main-sidebar { grid-area: sidebar; background: #222d32; }
+.sidebar-menu { list-style: none; margin: 0; padding: 0; }
+.sidebar-menu a { display: block; padding: 12px 15px; color: #b8c7ce; text-decoration: none; border-left: 3px solid transparent; }
+.sidebar-menu a:hover, .sidebar-menu a.active { color: #fff; background: #1e282c; border-left-color: #3c8dbc; }
+.content-wrapper { grid-area: content; padding: 15px; }
+.main-footer { grid-area: footer; background: #fff; padding: 15px; border-top: 1px solid #d2d6de; }

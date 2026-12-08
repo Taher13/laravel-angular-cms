@@ -1,0 +1,27 @@
+<div class="wrapper">
+  <header class="main-header">
+    <a routerLink="/" class="logo"><b>EMCOO</b>CMS</a>
+    <nav class="navbar">
+      <span class="user-name" data-testid="user-name">{{ fullName() }}</span>
+      <button type="button" class="logout" (click)="logout()">Logout</button>
+    </nav>
+  </header>
+
+  <aside class="main-sidebar">
+    <ul class="sidebar-menu">
+      @for (item of menu; track item.link) {
+        <li>
+          <a [routerLink]="item.link" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">{{ item.label }}</a>
+        </li>
+      }
+    </ul>
+  </aside>
+
+  <div class="content-wrapper">
+    <router-outlet />
+  </div>
+
+  <footer class="main-footer">
+    <strong>Copyright &copy; {{ year }} EMCOOCMS.</strong> All rights reserved.
+  </footer>
+</div>

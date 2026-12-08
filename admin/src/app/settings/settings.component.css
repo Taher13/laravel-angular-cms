@@ -1,0 +1,7 @@
+.box { background: #fff; padding: 15px; border-top: 3px solid #3c8dbc; max-width: 640px; }
+fieldset { border: 0; padding: 0; margin: 0 0 15px; }
+legend { font-weight: bold; margin-bottom: 10px; }
+label { display: block; margin-bottom: 10px; }
+label input:not([type='checkbox']), label textarea { display: block; width: 100%; box-sizing: border-box; padding: 6px 12px; border: 1px solid #d2d6de; margin-top: 4px; }
+button { background: #3c8dbc; color: #fff; border: 1px solid #367fa9; padding: 6px 16px; cursor: pointer; }
+.saved { color: #00a65a; }

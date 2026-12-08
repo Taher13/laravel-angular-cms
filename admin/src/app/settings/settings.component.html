@@ -1,0 +1,23 @@
+<section class="content-header"><h1>Settings</h1></section>
+<form #settingsForm="ngForm" (ngSubmit)="save()" class="box">
+  <fieldset>
+    <legend>Store</legend>
+    <label>Store name <input name="store_name" [(ngModel)]="form.store_name" required /></label>
+    <label>Store email <input type="email" name="store_email" [(ngModel)]="form.store_email" email /></label>
+    <label>Store address <input name="store_address" [(ngModel)]="form.store_address" /></label>
+    <label>Store phone <input name="store_phone" [(ngModel)]="form.store_phone" /></label>
+    <label>Timezone <input name="timezone" [(ngModel)]="form.timezone" /></label>
+    <label>Currency <input name="currency" [(ngModel)]="form.currency" /></label>
+    <label class="inline"><input type="checkbox" name="active" [(ngModel)]="form.active" /> Active</label>
+  </fieldset>
+  <fieldset>
+    <legend>Meta</legend>
+    <label>Meta title <input name="meta_title" [(ngModel)]="form.meta_title" /></label>
+    <label>Meta description <textarea name="meta_description" [(ngModel)]="form.meta_description"></textarea></label>
+    <label>Meta keywords <input name="meta_keywords" [(ngModel)]="form.meta_keywords" /></label>
+  </fieldset>
+  <button type="submit" [disabled]="settingsForm.invalid">Save</button>
+  @if (saved) {
+    <p class="saved" role="status">Settings saved</p>
+  }
+</form>
